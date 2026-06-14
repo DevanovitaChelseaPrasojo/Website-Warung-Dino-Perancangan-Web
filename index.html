@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warung Puding Dino</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand" onclick="showPage('home')">
+      <div class="brand-icon">
+        <img src="logo.jpeg" alt="Logo Warung Puding Dino">
+      </div>
+      <div>
+        <h1>Warung Puding Dino</h1>
+        <p>@warung.pudingenz01</p>
+      </div>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="navMenu">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('catalog')">Katalog</button>
+      <button onclick="showPage('testimonials')">Testimoni</button>
+      <button onclick="showPage('faq')">FAQ</button>
+      <button onclick="showPage('cart')">Keranjang <span id="cartBadge">0</span></button>
+      <button onclick="showPage('orders')">Status</button>
+      <button id="profileNavBtn" class="hidden" onclick="showPage('profile')">Profil</button>
+      <button id="adminNavBtn" class="hidden" onclick="showPage('admin')">Dashboard</button>
+      <button id="loginNavBtn" onclick="showPage('login')">Login</button>
+      <button id="logoutNavBtn" class="danger hidden" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active hero-clean bg-photo">
+
+      <div class="hero-clean-grid">
+        <!-- Kolom kiri: teks -->
+        <div class="hero-clean-text">
+          <span class="hero-tag">Puding karakter lucu untuk semua acara</span>
+          <h2 class="hero-clean-title">Pesan Puding Dino Favoritmu Secara Online</h2>
+          <p class="hero-clean-desc">
+            Warung Puding Dino menyediakan puding karakter dinosaurus, kelinci, bebek,
+            dan berbagai bentuk lucu lainnya. Pilih karakter, rasa puding, dan tambahkan
+            pesan khusus sesuai keinginanmu.
+          </p>
+          <div class="hero-clean-actions">
+            <button class="primary big" onclick="showPage('catalog')">Lihat Menu</button>
+            <button class="secondary big" onclick="showPage('testimonials')">Lihat Testimoni</button>
+          </div>
+          <div class="hero-clean-stats">
+            <div class="hcs-item">
+              <strong>4+</strong>
+              <span>Karakter</span>
+            </div>
+            <div class="hcs-item">
+              <strong>4</strong>
+              <span>Pilihan Rasa</span>
+            </div>
+            <div class="hcs-item">
+              <strong>Online</strong>
+              <span>Pemesanan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom kanan: kartu produk unggulan -->
+        <div class="hero-clean-cards">
+          <div class="hc-card">
+            <img src="dinonaylong.jpeg" alt="Puding Dino">
+            <div class="hc-card-body">
+              <h3>Puding Dino</h3>
+              <p>Karakter dino lucu dengan pilihan rasa strawberry, mangga, coklat, dan leci.</p>
+              <span class="hc-price">Rp 15.000</span>
+            </div>
+          </div>
+          <div class="hc-card">
+            <img src="kelinci.jpeg" alt="Puding Kelinci">
+            <div class="hc-card-body">
+              <h3>Puding Kelinci</h3>
+              <p>Bentuk kelinci manis dengan tekstur lembut, cocok untuk hadiah kecil.</p>
+              <span class="hc-price">Rp 12.000</span>
+            </div>
+          </div>
+          <div class="hc-card">
+            <img src="bebek.jpeg" alt="Puding Bebek">
+            <div class="hc-card-body">
+              <h3>Puding Bebek</h3>
+              <p>Bentuk bebek lucu dengan pilihan rasa strawberry, mangga, coklat, dan leci.</p>
+              <span class="hc-price">Rp 15.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+<section id="faq" class="page">
+  <div class="section-head">
+    <span class="pill">FAQ</span>
+    <h2>Pertanyaan yang Sering Diajukan</h2>
+    <p>Informasi umum seputar pemesanan Warung Puding Dino.</p>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <h3>Bagaimana cara memesan puding?</h3>
+      <p>Pelanggan dapat memilih produk di menu Katalog, melihat detail produk, memilih karakter dan rasa, lalu memasukkan pesanan ke keranjang dan melanjutkan checkout.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Metode pembayaran apa saja yang tersedia?</h3>
+      <p>Pembayaran dapat dilakukan melalui Transfer Bank, DANA, OVO, dan GoPay sesuai pilihan yang tersedia pada halaman pembayaran.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Apakah pelanggan bisa memilih rasa puding?</h3>
+      <p>Bisa. Pelanggan dapat memilih rasa puding seperti Strawberry, Mangga, Coklat, dan Leci pada halaman detail produk.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Apakah bisa menambahkan pesan khusus?</h3>
+      <p>Bisa. Pelanggan dapat menambahkan pesan khusus, misalnya ucapan ulang tahun, request warna, atau catatan tambahan untuk penjual.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Bagaimana cara melihat status pesanan?</h3>
+      <p>Status pesanan dapat dilihat melalui menu Status setelah pelanggan melakukan checkout dan pembayaran.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Apakah bukti pembayaran harus diupload?</h3>
+      <p>Iya. Pelanggan perlu mengunggah bukti pembayaran agar admin dapat melakukan konfirmasi pembayaran.</p>
+    </div>
+  </div>
+</section>
+
+    <!-- REGISTER -->
+    <section id="register" class="page form-page">
+      <div class="form-card pop-card">
+        <h2>Registrasi Akun</h2>
+        <p>Buat akun pembeli untuk mulai memesan puding karakter.</p>
+
+        <form id="registerForm">
+          <label>Nama Lengkap</label>
+          <input type="text" id="regName" placeholder="Masukkan nama lengkap">
+
+          <label>Email / Username</label>
+          <input type="text" id="regEmail" placeholder="Masukkan email atau username">
+
+          <label>Nomor WhatsApp</label>
+          <input type="text" id="regPhone" placeholder="Contoh: 081234567890">
+
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Masukkan password">
+
+          <button type="submit" class="primary full">Daftar</button>
+        </form>
+
+        <p class="small-text">Sudah punya akun? <a onclick="showPage('login')">Login di sini</a></p>
+        <div id="registerMessage" class="message"></div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="page form-page">
+      <div class="form-card pop-card login-card">
+
+        <!-- Tab switcher -->
+        <div class="login-tabs">
+          <button type="button" class="login-tab active" id="tabBuyer" onclick="switchLoginTab('buyer')">
+            🛒 Pembeli
+          </button>
+          <button type="button" class="login-tab" id="tabAdmin" onclick="switchLoginTab('admin')">
+            🔐 Admin
+          </button>
+        </div>
+
+        <!-- Panel Pembeli -->
+        <div id="loginPanelBuyer" class="login-panel">
+          <div class="login-icon">🛒</div>
+          <h2>Masuk sebagai Pembeli</h2>
+          <p>Login untuk mulai memesan puding karakter.</p>
+          <form id="loginFormBuyer">
+            <label>Email</label>
+            <input type="text" id="loginEmailBuyer" placeholder="email@contoh.com">
+            <label>Password</label>
+            <input type="password" id="loginPasswordBuyer" placeholder="Password kamu">
+            <button type="submit" class="primary full">Login Pembeli</button>
+          </form>
+          <p class="small-text">Belum punya akun? <a onclick="showPage('register')">Daftar di sini</a></p>
+        </div>
+
+        <!-- Panel Admin -->
+        <div id="loginPanelAdmin" class="login-panel hidden">
+          <div class="login-icon admin-icon">🔐</div>
+          <h2>Masuk sebagai Admin</h2>
+          <p>Akses dashboard penjual dan kelola pesanan.</p>
+          <form id="loginFormAdmin">
+            <label>Username Admin</label>
+            <input type="text" id="loginEmailAdmin" placeholder="admin">
+            <label>Password</label>
+            <input type="password" id="loginPasswordAdmin" placeholder="admin123">
+            <button type="submit" class="primary full admin-btn">Login Admin</button>
+          </form>
+          <p class="small-text login-hint">Default: username <b>admin</b> · password <b>admin123</b></p>
+        </div>
+
+        <div id="loginMessage" class="message"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+<section id="profile" class="page form-page">
+  <div class="profile-card pop-card">
+    <h2>Profil Akun</h2>
+    <p>Informasi akun yang sedang login.</p>
+
+    <div class="profile-photo-wrap">
+      <img id="profilePhotoPreview" class="profile-photo" src="" alt="Foto profil">
+      <label for="profilePhotoInput" class="secondary profile-upload-btn">Ganti Foto Profil</label>
+      <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+    </div>
+
+    <div class="profile-info">
+      <div>
+        <span>Nama Lengkap</span>
+        <strong id="profileName">-</strong>
+      </div>
+
+      <div>
+        <span>Email / Username</span>
+        <strong id="profileEmail">-</strong>
+      </div>
+
+      <div>
+        <span>Nomor WhatsApp</span>
+        <strong id="profilePhone">-</strong>
+      </div>
+
+      <div>
+        <span>Role Akun</span>
+        <strong id="profileRole">-</strong>
+      </div>
+    </div>
+
+    <div id="profileMessage" class="message"></div>
+  </div>
+</section>
+
+    <!-- CATALOG -->
+    <section id="catalog" class="page catalog-page bg-photo">
+      <div class="section-head glass">
+        <span class="pill">Katalog Produk</span>
+        <h2>Menu Puding Karakter</h2>
+        <p>Pilih produk, lihat detail, pilih bentuk karakter, pilih rasa, dan isi pesan khusus sebelum masuk keranjang.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <input type="text" id="searchProduct" placeholder="Cari produk..." oninput="renderProducts()">
+        <select id="filterCategory" onchange="renderProducts()">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Dino">Dino</option>
+          <option value="Kelinci">Kelinci</option>
+          <option value="Bebek">Bebek</option>
+          <option value="Campur">Campur</option>
+        </select>
+      </div>
+
+      <div class="category-strip">
+        <button onclick="setCategory('Semua')">🌈 Semua</button>
+        <button onclick="setCategory('Dino')">🦖 Dino</button>
+        <button onclick="setCategory('Kelinci')">🐰 Kelinci</button>
+        <button onclick="setCategory('Bebek')">🐥 Bebek</button>
+        <button onclick="setCategory('Campur')">🎁 Campur</button>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="detail" class="page">
+      <div id="detailContainer" class="detail-container"></div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page">
+      <div class="section-head">
+        <span class="pill">Keranjang</span>
+        <h2>Kelola Keranjang Belanja</h2>
+        <p>Ubah jumlah produk atau hapus produk sebelum checkout.</p>
+      </div>
+      <div id="cartContainer" class="table-card"></div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkout" class="page form-page">
+      <div class="checkout-layout">
+        <div class="form-card pop-card">
+          <h2>Checkout</h2>
+
+          <form id="checkoutForm">
+            <label>Nama Pembeli</label>
+            <input type="text" id="checkoutName" placeholder="Nama penerima">
+
+            <label>Nomor WhatsApp</label>
+            <input type="text" id="checkoutPhone" placeholder="Nomor WhatsApp aktif">
+
+            <label>Alamat Lengkap</label>
+            <textarea id="checkoutAddress" placeholder="Alamat pengiriman"></textarea>
+
+            <label>Catatan Tambahan Checkout</label>
+            <textarea id="checkoutNote" placeholder="Contoh: dikirim sore hari, jangan terlalu manis, dll."></textarea>
+
+            <button type="submit" class="primary full">Konfirmasi Checkout</button>
+          </form>
+
+          <div id="checkoutMessage" class="message"></div>
+        </div>
+
+        <div id="checkoutSummary" class="summary-card pop-card"></div>
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment" class="page form-page">
+      <div class="checkout-layout">
+        <div class="form-card pop-card">
+          <h2>Pembayaran</h2>
+          <p>Silakan lakukan pembayaran lalu unggah bukti pembayaran.</p>
+
+          <label>Metode Pembayaran</label>
+          <select id="paymentMethod">
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="DANA">DANA</option>
+            <option value="OVO">OVO</option>
+            <option value="GoPay">GoPay</option>
+          </select>
+
+          <div class="payment-info">
+            <strong>Instruksi:</strong>
+            <p>Transfer sesuai total pembayaran ke rekening/e-wallet simulasi: <b>1234567890 a.n Warung Puding Dino</b></p>
+          </div>
+
+          <label>Upload Bukti Pembayaran</label>
+          <input type="file" id="paymentProof" accept="image/*">
+          <img id="paymentPreview" class="preview hidden" alt="Preview bukti pembayaran">
+
+          <button class="primary full" onclick="submitPayment()">Kirim Bukti Pembayaran</button>
+          <div id="paymentMessage" class="message"></div>
+        </div>
+
+        <div id="paymentSummary" class="summary-card pop-card"></div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders" class="page">
+      <div class="section-head">
+        <span class="pill">Status Pesanan</span>
+        <h2>Lihat Status Pesanan</h2>
+        <p>Pantau perkembangan pesanan yang telah dibuat.</p>
+      </div>
+      <div id="ordersContainer" class="orders-grid"></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="page testimonial-page bg-photo">
+      <div class="section-head glass">
+        <span class="pill">Testimoni</span>
+        <h2>Review Pelanggan</h2>
+        <p>Review dapat berupa teks saja atau disertai foto produk.</p>
+        <button class="primary big" onclick="showPage('addReview')">Tambah Review</button>
+      </div>
+      <div id="testimonialGrid" class="testimonial-grid"></div>
+    </section>
+
+    <!-- ADD REVIEW -->
+    <section id="addReview" class="page form-page">
+      <div class="form-card pop-card">
+        <h2>Tambah Review</h2>
+        <p>Bagikan pengalamanmu setelah memesan puding.</p>
+
+        <form id="reviewForm">
+          <label>Nama</label>
+          <input type="text" id="reviewName" placeholder="Nama kamu">
+
+          <label>Rating</label>
+          <select id="reviewRating">
+            <option value="5">★★★★★ - 5</option>
+            <option value="4">★★★★☆ - 4</option>
+            <option value="3">★★★☆☆ - 3</option>
+            <option value="2">★★☆☆☆ - 2</option>
+            <option value="1">★☆☆☆☆ - 1</option>
+          </select>
+
+          <label>Isi Review</label>
+          <textarea id="reviewText" placeholder="Tulis review kamu..."></textarea>
+
+          <label>Upload Foto Opsional</label>
+          <input type="file" id="reviewPhoto" accept="image/*">
+          <img id="reviewPreview" class="preview hidden" alt="Preview foto review">
+
+          <button type="submit" class="primary full">Kirim Review</button>
+        </form>
+
+        <div id="reviewMessage" class="message"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="page">
+      <div class="section-head">
+        <span class="pill">Dashboard Penjual</span>
+        <h2>Pengelolaan Warung Puding Dino</h2>
+        <p>Kelola produk, pesanan, pembayaran, dan testimoni pelanggan.</p>
+      </div>
+
+      <div class="dashboard-cards">
+        <div class="dash-card"><h3 id="dashProducts">0</h3><p>Produk</p></div>
+        <div class="dash-card"><h3 id="dashOrders">0</h3><p>Pesanan</p></div>
+        <div class="dash-card"><h3 id="dashPayments">0</h3><p>Pembayaran Masuk</p></div>
+        <div class="dash-card"><h3 id="dashReviews">0</h3><p>Testimoni</p></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button onclick="showAdminTab('products')">Kelola Produk</button>
+        <button onclick="showAdminTab('orders')">Kelola Pesanan</button>
+        <button onclick="showAdminTab('payments')">Konfirmasi Pembayaran</button>
+        <button onclick="showAdminTab('reviews')">Kelola Testimoni</button>
+        <button onclick="showAdminTab('users')">Kelola Akun</button>
+      </div>
+
+      <div id="adminProducts" class="admin-panel"></div>
+      <div id="adminOrders" class="admin-panel hidden"></div>
+      <div id="adminPayments" class="admin-panel hidden"></div>
+      <div id="adminReviews" class="admin-panel hidden"></div>
+      <div id="adminUsers" class="admin-panel hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Warung Puding Dino</strong>
+      <p>Puding karakter lucu, manis, dan cocok untuk semua acara.</p>
+    </div>
+    <p>Instagram: @warung.pudingenz01</p>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+
+</body>
+</html>
